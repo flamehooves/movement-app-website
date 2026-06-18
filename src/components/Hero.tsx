@@ -214,7 +214,7 @@ export default function Hero() {
             <div className="w-full">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/dashboard.png"
+                src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/dashboard.png`}
                 alt="Movement App Command Center"
                 className="w-full h-auto object-cover object-top"
               />
