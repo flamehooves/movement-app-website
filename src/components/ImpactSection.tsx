@@ -25,7 +25,7 @@ function CountUp({ to, suffix = "", duration = 2000 }: { to: number; suffix?: st
 const TESTIMONIALS = [
   {
     quote:
-      "Movement OS gave us complete visibility across all 38 districts. We went from flying blind to having real-time data on every constituency in weeks.",
+      "Movement App gave us complete visibility across all 38 districts. We went from flying blind to having real-time data on every constituency in weeks.",
     name: "Constituency Head",
     location: "Chennai District",
     avatar: "CH",

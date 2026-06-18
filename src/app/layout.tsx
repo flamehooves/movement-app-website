@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Movement OS — The Complete Platform for Political Movements",
+  title: "Movement App — The Complete Platform for Political Movements",
   description:
-    "Movement OS powers modern political movements with a grassroots engagement app and a powerful command center — built for leaders, trusted by thousands across India.",
+    "Movement App powers modern political movements with a grassroots engagement app and a powerful command center — built for leaders, trusted by thousands across India.",
 };
 
 export default function RootLayout({

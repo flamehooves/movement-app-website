@@ -150,7 +150,7 @@ export default function ExplodedView() {
         >
           <div className="text-center mb-10">
             <h3 className="text-2xl font-bold text-slate-900">Built on a trusted ecosystem</h3>
-            <p className="mt-2 text-slate-500 text-sm">Movement OS integrates with enterprise-grade infrastructure from day one.</p>
+            <p className="mt-2 text-slate-500 text-sm">Movement App integrates with enterprise-grade infrastructure from day one.</p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {ECOSYSTEM.map((item, i) => (

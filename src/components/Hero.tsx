@@ -142,7 +142,7 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.25 }}
           className="mt-6 text-lg md:text-xl text-slate-500 max-w-2xl leading-relaxed"
         >
-          Movement OS gives political leaders a complete platform — a mobile app that energizes
+          Movement App gives political leaders a complete platform — a mobile app that energizes
           supporters on the ground, and a command center that gives you total organizational
           intelligence across every district and constituency.
         </motion.p>
@@ -211,86 +211,13 @@ export default function Hero() {
             </div>
 
             {/* Dashboard content */}
-            <div className="flex h-80 md:h-96">
-              {/* Sidebar */}
-              <div className="w-48 bg-slate-900 p-4 flex flex-col gap-1 hidden md:flex">
-                <div className="flex items-center gap-2 mb-4">
-                  <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-blue-500 to-violet-600" />
-                  <span className="text-white text-sm font-semibold">Movement OS</span>
-                </div>
-                {["Dashboard", "People", "Missions", "Analytics", "Operations"].map((item, i) => (
-                  <div
-                    key={item}
-                    className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs ${
-                      i === 0 ? "bg-blue-600 text-white" : "text-slate-400 hover:text-slate-200"
-                    }`}
-                  >
-                    <div className={`w-1.5 h-1.5 rounded-full ${i === 0 ? "bg-white" : "bg-slate-600"}`} />
-                    {item}
-                  </div>
-                ))}
-              </div>
-
-              {/* Main content */}
-              <div className="flex-1 p-4 bg-slate-50 overflow-hidden">
-                {/* KPI cards */}
-                <div className="grid grid-cols-3 gap-3 mb-4">
-                  {[
-                    { label: "Total Supporters", value: "4,82,341", color: "bg-blue-50 border-blue-100", dot: "bg-blue-500" },
-                    { label: "Missions Active", value: "1,247", color: "bg-emerald-50 border-emerald-100", dot: "bg-emerald-500" },
-                    { label: "Help Resolved", value: "98.2%", color: "bg-violet-50 border-violet-100", dot: "bg-violet-500" },
-                  ].map((kpi) => (
-                    <div key={kpi.label} className={`rounded-xl border p-3 ${kpi.color}`}>
-                      <div className="flex items-center gap-1.5 mb-1">
-                        <div className={`w-1.5 h-1.5 rounded-full ${kpi.dot}`} />
-                        <span className="text-xs text-slate-500">{kpi.label}</span>
-                      </div>
-                      <div className="text-lg font-bold text-slate-800">{kpi.value}</div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Chart placeholder */}
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-xl bg-white border border-slate-100 p-3">
-                    <div className="text-xs font-medium text-slate-600 mb-2">Supporter Growth</div>
-                    <div className="flex items-end gap-1 h-16">
-                      {[30, 45, 38, 60, 55, 75, 68, 90, 85, 100, 95, 115].map((h, i) => (
-                        <div
-                          key={i}
-                          className="flex-1 rounded-t-sm"
-                          style={{
-                            height: `${h}%`,
-                            background: `linear-gradient(to top, #3b82f6, #818cf8)`,
-                            opacity: 0.7 + (i / 12) * 0.3,
-                          }}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                  <div className="rounded-xl bg-white border border-slate-100 p-3">
-                    <div className="text-xs font-medium text-slate-600 mb-2">District Activity</div>
-                    <div className="space-y-1.5">
-                      {[
-                        { name: "Chennai", pct: 88 },
-                        { name: "Coimbatore", pct: 72 },
-                        { name: "Madurai", pct: 65 },
-                        { name: "Salem", pct: 54 },
-                      ].map((d) => (
-                        <div key={d.name} className="flex items-center gap-2">
-                          <span className="text-[10px] text-slate-500 w-16">{d.name}</span>
-                          <div className="flex-1 h-1.5 bg-slate-100 rounded-full">
-                            <div
-                              className="h-full rounded-full bg-gradient-to-r from-blue-400 to-violet-400"
-                              style={{ width: `${d.pct}%` }}
-                            />
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div className="w-full">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/dashboard.png"
+                alt="Movement App Command Center"
+                className="w-full h-auto object-cover object-top"
+              />
             </div>
           </div>
 

@@ -44,7 +44,7 @@ export default function CTASection() {
           </h2>
 
           <p className="mt-6 text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            Movement OS is purpose-built for political leaders who want data, discipline, and deep
+            Movement App is purpose-built for political leaders who want data, discipline, and deep
             community connections — not just another app. Request a private demo for your organization.
           </p>
 

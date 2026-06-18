@@ -225,7 +225,7 @@ export default function CommandCenter() {
                 <div className="w-36 bg-slate-900 flex flex-col py-4 px-3 gap-1">
                   <div className="flex items-center gap-2 mb-4 px-2">
                     <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-blue-500 to-violet-600" />
-                    <span className="text-white text-xs font-bold">Movement OS</span>
+                    <span className="text-white text-xs font-bold">Movement App</span>
                   </div>
                   {PANELS.map((p, i) => (
                     <button

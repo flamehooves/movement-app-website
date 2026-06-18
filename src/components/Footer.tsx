@@ -39,7 +39,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 pt-8 border-t border-slate-800/60 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-slate-600">© 2025 Movement OS. All rights reserved.</p>
+          <p className="text-xs text-slate-600">© 2025 Movement App. All rights reserved.</p>
           <p className="text-xs text-slate-600">Powered by Zoho Infrastructure · Built for India</p>
         </div>
       </div>

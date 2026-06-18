@@ -38,7 +38,7 @@ export default function Navbar() {
             </svg>
           </div>
           <span className="font-semibold text-slate-900 tracking-tight">
-            Movement<span className="gradient-text-blue font-bold">OS</span>
+            Movement<span className="gradient-text-blue font-bold"> App</span>
           </span>
         </a>
 
