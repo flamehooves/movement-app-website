@@ -6,10 +6,14 @@ function BentoCard({
   children,
   className = "",
   delay = 0,
+  onMouseEnter,
+  onMouseLeave,
 }: {
   children: React.ReactNode;
   className?: string;
   delay?: number;
+  onMouseEnter?: () => void;
+  onMouseLeave?: () => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
@@ -21,6 +25,8 @@ function BentoCard({
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
       className={`bento-card relative overflow-hidden rounded-3xl border border-slate-200/60 bg-white shadow-sm ${className}`}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
     >
       {children}
     </motion.div>
