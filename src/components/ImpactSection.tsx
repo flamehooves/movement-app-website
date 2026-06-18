@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useEffect, useState } from "react";
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import { Users, CheckCircle, Bank, Heart } from "@phosphor-icons/react";
 
 function CountUp({ to, suffix = "", duration = 2000 }: { to: number; suffix?: string; duration?: number }) {
   const [count, setCount] = useState(0);
@@ -84,10 +85,10 @@ export default function ImpactSection() {
         {/* Stats grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-24">
           {[
-            { value: 482341, suffix: "+", label: "Supporters Enrolled", icon: "👥", color: "text-blue-600", bg: "bg-blue-50 border-blue-100" },
-            { value: 50000, suffix: "+", label: "Missions Completed", icon: "✅", color: "text-emerald-600", bg: "bg-emerald-50 border-emerald-100" },
-            { value: 234, suffix: "", label: "Constituencies Active", icon: "🏛️", color: "text-violet-600", bg: "bg-violet-50 border-violet-100" },
-            { value: 98, suffix: "%", label: "Help Request Resolution", icon: "❤️", color: "text-rose-600", bg: "bg-rose-50 border-rose-100" },
+            { value: 482341, suffix: "+", label: "Supporters Enrolled", Icon: Users, color: "text-blue-600", bg: "bg-blue-50 border-blue-100" },
+            { value: 50000, suffix: "+", label: "Missions Completed", Icon: CheckCircle, color: "text-emerald-600", bg: "bg-emerald-50 border-emerald-100" },
+            { value: 234, suffix: "", label: "Constituencies Active", Icon: Bank, color: "text-violet-600", bg: "bg-violet-50 border-violet-100" },
+            { value: 98, suffix: "%", label: "Help Request Resolution", Icon: Heart, color: "text-rose-600", bg: "bg-rose-50 border-rose-100" },
           ].map((stat, i) => (
             <motion.div
               key={stat.label}
@@ -97,7 +98,7 @@ export default function ImpactSection() {
               whileHover={{ y: -6, boxShadow: "0 20px 60px rgba(59,130,246,0.12)" }}
               className={`rounded-3xl border p-6 ${stat.bg} transition-all cursor-default`}
             >
-              <div className="text-3xl mb-3">{stat.icon}</div>
+              <stat.Icon size={28} weight="duotone" className="mb-3" />
               <div className={`text-3xl md:text-4xl font-bold ${stat.color}`}>
                 <CountUp to={stat.value} suffix={stat.suffix} />
               </div>

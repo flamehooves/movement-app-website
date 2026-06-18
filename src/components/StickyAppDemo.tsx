@@ -2,6 +2,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useMotionValueEvent, useSpring } from "framer-motion";
 import { useState } from "react";
+import { Heart, ChatCircle, ShareNetwork } from "@phosphor-icons/react";
 
 const APP_STEPS = [
   {
@@ -132,9 +133,9 @@ function FeedScreen() {
           Massive turnout at Chennai rally! 12,000+ supporters joined us today. Together we build the future. 💪 <span className="text-blue-500">#WeTheLeaders</span>
         </p>
         <div className="flex gap-4 text-slate-400">
-          {[["❤️","2.4K"],["💬","318"],["↗️","890"]].map(([icon,n]) => (
-            <div key={icon} className="flex items-center gap-1">
-              <span className="text-sm">{icon}</span>
+          {[{ Icon: Heart, n: "2.4K" }, { Icon: ChatCircle, n: "318" }, { Icon: ShareNetwork, n: "890" }].map(({ Icon, n }) => (
+            <div key={n} className="flex items-center gap-1">
+              <Icon size={14} weight="regular" />
               <span className="text-[9px]">{n}</span>
             </div>
           ))}
@@ -355,10 +356,10 @@ function ReelsScreen() {
           </div>
           {/* Side actions */}
           <div className="flex flex-col items-center gap-4">
-            {[["❤️","12K"],["💬","1.2K"],["↗️","3.4K"],["⋯",""]].map(([icon,n]) => (
-              <div key={icon} className="flex flex-col items-center">
-                <span className="text-xl drop-shadow">{icon}</span>
-                {n && <span className="text-[9px] text-white/80">{n}</span>}
+            {[{ Icon: Heart, n: "12K" }, { Icon: ChatCircle, n: "1.2K" }, { Icon: ShareNetwork, n: "3.4K" }].map(({ Icon, n }) => (
+              <div key={n} className="flex flex-col items-center">
+                <Icon size={20} weight="regular" className="text-white drop-shadow" />
+                <span className="text-[9px] text-white/80">{n}</span>
               </div>
             ))}
           </div>

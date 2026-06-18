@@ -1,41 +1,42 @@
 "use client";
 import { useRef } from "react";
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import { DeviceMobile, Users, Bank, ChartBar, Target, Link, FolderOpen, ShieldCheck, TrendUp } from "@phosphor-icons/react";
 
 const LAYERS = [
   {
     label: "Supporters & Citizens",
     sublabel: "Feed · Events · Reels · Missions",
     color: "bg-blue-100 border-blue-200 text-blue-800",
-    icon: "📱",
+    Icon: DeviceMobile,
     z: 0,
   },
   {
     label: "Squad & Cluster Layer",
     sublabel: "Local organizing, field coordination",
     color: "bg-emerald-100 border-emerald-200 text-emerald-800",
-    icon: "👥",
+    Icon: Users,
     z: 1,
   },
   {
     label: "Constituency Management",
     sublabel: "Leadership tracking, approvals, missions",
     color: "bg-violet-100 border-violet-200 text-violet-800",
-    icon: "🏛️",
+    Icon: Bank,
     z: 2,
   },
   {
     label: "District Command Center",
     sublabel: "District analytics, heat maps, SLA",
     color: "bg-amber-100 border-amber-200 text-amber-800",
-    icon: "📊",
+    Icon: ChartBar,
     z: 3,
   },
   {
     label: "State Leadership",
     sublabel: "Full intelligence, decisions, projection",
     color: "bg-rose-100 border-rose-200 text-rose-800",
-    icon: "🎯",
+    Icon: Target,
     z: 4,
   },
 ];
@@ -44,25 +45,25 @@ const ECOSYSTEM = [
   {
     title: "Zoho CRM",
     desc: "Supporter records, designations, and organizational data synced in real time.",
-    icon: "🔗",
+    Icon: Link,
     color: "bg-blue-50 border-blue-100",
   },
   {
     title: "Zoho File Storage",
     desc: "Media uploads — post images, reel videos, mission proof photos — stored securely.",
-    icon: "📁",
+    Icon: FolderOpen,
     color: "bg-violet-50 border-violet-100",
   },
   {
     title: "OAuth 2.0 Auth",
     desc: "Secure single sign-on for all users across the movement hierarchy.",
-    icon: "🔐",
+    Icon: ShieldCheck,
     color: "bg-emerald-50 border-emerald-100",
   },
   {
     title: "Recharts Analytics",
     desc: "Beautiful, interactive charts for growth, retention, and mission metrics.",
-    icon: "📈",
+    Icon: TrendUp,
     color: "bg-amber-50 border-amber-100",
   },
 ];
@@ -125,8 +126,8 @@ export default function ExplodedView() {
                 }}
               >
                 {/* Left icon */}
-                <div className="w-10 h-10 rounded-xl bg-white/70 flex items-center justify-center text-xl flex-shrink-0 shadow-sm">
-                  {layer.icon}
+                <div className="w-10 h-10 rounded-xl bg-white/70 flex items-center justify-center flex-shrink-0 shadow-sm">
+                  <layer.Icon size={20} weight="duotone" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="font-semibold text-sm">{layer.label}</div>
@@ -162,7 +163,7 @@ export default function ExplodedView() {
                 whileHover={{ y: -4, boxShadow: "0 12px 32px rgba(59,130,246,0.12)" }}
                 className={`bento-card rounded-2xl border p-5 ${item.color} transition-all cursor-default`}
               >
-                <div className="text-2xl mb-3">{item.icon}</div>
+                <item.Icon size={24} weight="duotone" className="mb-3" />
                 <div className="text-sm font-bold text-slate-800">{item.title}</div>
                 <div className="text-xs text-slate-500 mt-1.5 leading-relaxed">{item.desc}</div>
               </motion.div>

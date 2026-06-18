@@ -1,6 +1,7 @@
 "use client";
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import { Lock, Globe, Lightning, DeviceMobile } from "@phosphor-icons/react";
 
 export default function CTASection() {
   const ref = useRef<HTMLDivElement>(null);
@@ -118,12 +119,15 @@ export default function CTASection() {
             className="mt-16 flex flex-wrap justify-center gap-6 text-slate-500 text-sm"
           >
             {[
-              "🔒 Enterprise-grade security",
-              "🌐 Built for India",
-              "⚡ Zoho-powered infrastructure",
-              "📱 Mobile-first design",
+              { key: "security", Icon: Lock, label: "Enterprise-grade security" },
+              { key: "india", Icon: Globe, label: "Built for India" },
+              { key: "zoho", Icon: Lightning, label: "Zoho-powered infrastructure" },
+              { key: "mobile", Icon: DeviceMobile, label: "Mobile-first design" },
             ].map((item) => (
-              <span key={item}>{item}</span>
+              <span key={item.key} className="flex items-center gap-1.5">
+                <item.Icon size={16} weight="regular" />
+                {item.label}
+              </span>
             ))}
           </motion.div>
         </motion.div>

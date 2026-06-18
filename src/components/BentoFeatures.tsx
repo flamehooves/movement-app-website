@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
+import { House, CalendarBlank, Users, Heart, ChatCircle, ShareNetwork, DeviceMobile, ChartBar, MapTrifold, Trophy, Bank, CheckCircle, FilmStrip } from "@phosphor-icons/react";
 
 function BentoCard({
   children,
@@ -35,10 +36,10 @@ function BentoCard({
 
 function MiniPhone({ activeTab }: { activeTab: number }) {
   const tabs = [
-    { label: "Feed", icon: "🏠" },
-    { label: "Events", icon: "📅" },
-    { label: "Members", icon: "👥" },
-    { label: "Reels", icon: "🎬" },
+    { label: "Feed", Icon: House },
+    { label: "Events", Icon: CalendarBlank },
+    { label: "Members", Icon: Users },
+    { label: "Reels", Icon: FilmStrip },
   ];
   return (
     <div className="w-full h-full flex flex-col bg-white">
@@ -46,11 +47,11 @@ function MiniPhone({ activeTab }: { activeTab: number }) {
         {tabs.map((t, i) => (
           <div
             key={t.label}
-            className={`flex-1 py-2 text-center text-[10px] font-medium transition-colors ${
+            className={`flex-1 py-2 flex justify-center text-center text-[10px] font-medium transition-colors ${
               i === activeTab ? "text-blue-600 border-b-2 border-blue-600" : "text-slate-400"
             }`}
           >
-            {t.icon}
+            <t.Icon size={12} weight="regular" />
           </div>
         ))}
       </div>
@@ -86,8 +87,10 @@ function MiniPhone({ activeTab }: { activeTab: number }) {
               <polygon points="190,10 200,15 190,20" fill="#1d4ed8" />
             </svg>
             <div className="flex gap-3">
-              {["❤️ 2.4K","💬 318","↗️ 890"].map(t=>(
-                <span key={t} className="text-[8px] text-slate-400">{t}</span>
+              {[{ Icon: Heart, label: "2.4K" }, { Icon: ChatCircle, label: "318" }, { Icon: ShareNetwork, label: "890" }].map(({ Icon, label }) => (
+                <span key={label} className="flex items-center gap-0.5 text-[8px] text-slate-400">
+                  <Icon size={8} weight="regular" />{label}
+                </span>
               ))}
             </div>
           </div>
@@ -219,8 +222,8 @@ function MiniPhone({ activeTab }: { activeTab: number }) {
                 <div className="text-white/70 text-[7px]">Incredible energy at today's rally! 🔥</div>
               </div>
               <div className="flex flex-col items-center gap-2">
-                {["❤️","💬","↗️"].map(icon=>(
-                  <span key={icon} className="text-sm">{icon}</span>
+                {[Heart, ChatCircle, ShareNetwork].map((Icon, idx) => (
+                  <span key={idx} className="text-sm text-white"><Icon size={14} weight="regular" /></span>
                 ))}
               </div>
             </div>
@@ -268,8 +271,8 @@ export default function BentoFeatures() {
           {/* Large: Mobile App */}
           <BentoCard className="md:col-span-1 md:row-span-2 p-0" delay={0}>
             <div className="p-6 pb-4">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center text-white text-lg mb-4 shadow-lg shadow-blue-200">
-                📱
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center text-white mb-4 shadow-lg shadow-blue-200">
+                <DeviceMobile size={20} weight="duotone" />
               </div>
               <h3 className="text-xl font-bold text-slate-900">Movement App — For Every Supporter</h3>
               <p className="mt-2 text-sm text-slate-500 leading-relaxed">
@@ -285,17 +288,17 @@ export default function BentoFeatures() {
             </div>
             {/* Phone tabs + mini preview */}
             <div className="px-6 pb-2 flex gap-2">
-              {["🏠", "📅", "👥", "🎬"].map((icon, i) => (
+              {[House, CalendarBlank, Users, FilmStrip].map((Icon, i) => (
                 <button
                   key={i}
                   onClick={() => setActiveTab(i)}
-                  className={`flex-1 py-1.5 rounded-xl text-sm transition-all ${
+                  className={`flex-1 py-1.5 rounded-xl text-sm transition-all flex justify-center ${
                     activeTab === i
                       ? "bg-blue-600 text-white shadow-md"
                       : "bg-slate-100 text-slate-500 hover:bg-blue-50"
                   }`}
                 >
-                  {icon}
+                  <Icon size={16} weight="regular" />
                 </button>
               ))}
             </div>
@@ -308,8 +311,8 @@ export default function BentoFeatures() {
           <BentoCard className="md:col-span-2 p-6" delay={0.1}>
             <div className="flex flex-col md:flex-row gap-6 h-full">
               <div className="flex-1">
-                <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-white text-lg mb-4 shadow-lg shadow-emerald-200">
-                  📊
+                <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-white mb-4 shadow-lg shadow-emerald-200">
+                  <ChartBar size={20} weight="duotone" />
                 </div>
                 <h3 className="text-xl font-bold text-slate-900">Live Analytics Dashboard</h3>
                 <p className="mt-2 text-sm text-slate-500 leading-relaxed">
@@ -347,8 +350,8 @@ export default function BentoFeatures() {
             onMouseEnter={() => setHoveredCard(2)}
             onMouseLeave={() => setHoveredCard(null)}
           >
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-white text-lg mb-4 shadow-lg shadow-violet-200">
-              🗺️
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-white mb-4 shadow-lg shadow-violet-200">
+              <MapTrifold size={20} weight="duotone" />
             </div>
             <h3 className="text-lg font-bold text-slate-900">District Heat Map</h3>
             <p className="mt-2 text-sm text-slate-500">
@@ -378,8 +381,8 @@ export default function BentoFeatures() {
 
           {/* Impact points / gamification */}
           <BentoCard className="p-6" delay={0.3}>
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white text-lg mb-4 shadow-lg shadow-amber-200">
-              🏆
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white mb-4 shadow-lg shadow-amber-200">
+              <Trophy size={20} weight="duotone" />
             </div>
             <h3 className="text-lg font-bold text-slate-900">Impact Points System</h3>
             <p className="mt-2 text-sm text-slate-500">
@@ -406,8 +409,8 @@ export default function BentoFeatures() {
           <BentoCard className="md:col-span-2 p-6" delay={0.15}>
             <div className="flex flex-col md:flex-row gap-6">
               <div className="flex-1">
-                <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-400 to-pink-500 flex items-center justify-center text-white text-lg mb-4 shadow-lg shadow-rose-200">
-                  🏛️
+                <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-400 to-pink-500 flex items-center justify-center text-white mb-4 shadow-lg shadow-rose-200">
+                  <Bank size={20} weight="duotone" />
                 </div>
                 <h3 className="text-xl font-bold text-slate-900">Structured Hierarchy</h3>
                 <p className="mt-2 text-sm text-slate-500">
@@ -441,8 +444,8 @@ export default function BentoFeatures() {
 
           {/* Operations & Approvals */}
           <BentoCard className="p-6" delay={0.25}>
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-teal-400 to-cyan-500 flex items-center justify-center text-white text-lg mb-4 shadow-lg shadow-teal-200">
-              ✅
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-teal-400 to-cyan-500 flex items-center justify-center text-white mb-4 shadow-lg shadow-teal-200">
+              <CheckCircle size={20} weight="duotone" />
             </div>
             <h3 className="text-lg font-bold text-slate-900">Ops & Approvals</h3>
             <p className="mt-2 text-sm text-slate-500">

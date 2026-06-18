@@ -1,12 +1,13 @@
 "use client";
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
+import { Lightning, Users, ChartBar, Wrench, Drop, MapTrifold, TrendUp, CheckCircle, Trophy } from "@phosphor-icons/react";
 
 const PANELS = [
-  { label: "Dashboard", icon: "⚡" },
-  { label: "People", icon: "👥" },
-  { label: "Analytics", icon: "📊" },
-  { label: "Operations", icon: "🔧" },
+  { label: "Dashboard", Icon: Lightning },
+  { label: "People", Icon: Users },
+  { label: "Analytics", Icon: ChartBar },
+  { label: "Operations", Icon: Wrench },
 ];
 
 function DashboardView() {
@@ -53,12 +54,12 @@ function DashboardView() {
         <div className="text-[10px] font-semibold text-slate-600 mb-2">Latest Activity</div>
         <div className="space-y-1.5">
           {[
-            { text: "Ramesh K. completed mission in Chennai", icon: "✅", color: "text-emerald-600" },
-            { text: "New supporter joined in Coimbatore", icon: "👤", color: "text-blue-600" },
-            { text: "Blood donation request resolved", icon: "🩸", color: "text-rose-600" },
+            { text: "Ramesh K. completed mission in Chennai", Icon: CheckCircle, color: "text-emerald-600" },
+            { text: "New supporter joined in Coimbatore", Icon: Users, color: "text-blue-600" },
+            { text: "Blood donation request resolved", Icon: Drop, color: "text-rose-600" },
           ].map((a) => (
             <div key={a.text} className="flex items-center gap-2">
-              <span className="text-xs">{a.icon}</span>
+              <a.Icon size={12} weight="regular" className={a.color} />
               <span className="text-[10px] text-slate-600 truncate">{a.text}</span>
             </div>
           ))}
@@ -237,7 +238,7 @@ export default function CommandCenter() {
                           : "text-slate-400 hover:bg-slate-800 hover:text-white"
                       }`}
                     >
-                      <span>{p.icon}</span>
+                      <p.Icon size={12} weight="regular" />
                       {p.label}
                     </button>
                   ))}
@@ -300,22 +301,22 @@ export default function CommandCenter() {
             <div className="mt-10 space-y-4">
               {[
                 {
-                  icon: "🗺️",
+                  Icon: MapTrifold,
                   title: "District Heat Map",
                   desc: "Interactive district map with drill-down. Color-code by supporter count, missions, or people helped.",
                 },
                 {
-                  icon: "📈",
+                  Icon: TrendUp,
                   title: "Growth Analytics",
                   desc: "Month-over-month cohort analysis, retention rates, and 1.2M year-end projections.",
                 },
                 {
-                  icon: "✅",
+                  Icon: CheckCircle,
                   title: "Unified Approvals Queue",
                   desc: "One place for supporter approvals, leader promotions, mission verifications, and SLA breach alerts.",
                 },
                 {
-                  icon: "🏆",
+                  Icon: Trophy,
                   title: "Impact Leaderboard",
                   desc: "Gamified contribution points that rank leaders and volunteers — driving accountability and motivation.",
                 },
@@ -327,8 +328,8 @@ export default function CommandCenter() {
                   transition={{ duration: 0.5, delay: 0.2 + i * 0.08 }}
                   className="flex gap-4 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors cursor-default"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-slate-700 flex items-center justify-center text-xl flex-shrink-0">
-                    {item.icon}
+                  <div className="w-10 h-10 rounded-xl bg-slate-700 flex items-center justify-center flex-shrink-0">
+                    <item.Icon size={20} weight="duotone" />
                   </div>
                   <div>
                     <div className="text-sm font-semibold text-white">{item.title}</div>

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { Heart, ChatCircle, ShareNetwork, ChartBar } from "@phosphor-icons/react";
 
 const TYPING_PHRASES = [
   "Grassroots Movements",
@@ -267,8 +268,10 @@ export default function Hero() {
                   <polygon points="32,10 39,14 32,18" fill="#ef4444" />
                 </svg>
                 <div className="flex gap-2 mt-1">
-                  {["❤️ 2.4K","💬 318","↗️ 890"].map(t=>(
-                    <span key={t} className="text-[6px] text-slate-400">{t}</span>
+                  {[{ Icon: Heart, label: "2.4K" }, { Icon: ChatCircle, label: "318" }, { Icon: ShareNetwork, label: "890" }].map(({ Icon, label }) => (
+                    <span key={label} className="flex items-center gap-0.5 text-[6px] text-slate-400">
+                      <Icon size={6} weight="regular" />{label}
+                    </span>
                   ))}
                 </div>
               </div>
@@ -308,7 +311,7 @@ export default function Hero() {
 
           <FloatingBadge style={{ bottom: 30, left: -20 }} delay={1}>
             <div className="flex items-center gap-2">
-              <div className="text-lg">📊</div>
+              <ChartBar size={18} weight="duotone" />
               <div>
                 <div className="text-xs font-semibold text-slate-800">+2,341 Supporters</div>
                 <div className="text-[10px] text-emerald-600">↑ 18% this week</div>
