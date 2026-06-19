@@ -242,8 +242,8 @@ export default function BentoFeatures() {
   const inView = useInView(containerRef, { once: true });
 
   return (
-    <section id="features" className="py-32 bg-slate-50" ref={containerRef}>
-      <div className="max-w-7xl mx-auto px-6">
+    <section id="features" className="py-20 md:py-32 bg-slate-50" ref={containerRef}>
+      <div className="max-w-7xl mx-auto px-4 md:px-6">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -255,7 +255,7 @@ export default function BentoFeatures() {
             <span className="w-2 h-2 rounded-full bg-blue-500" />
             Platform Overview
           </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 leading-tight">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight">
             Everything your movement<br />
             <span className="gradient-text">needs in one place</span>
           </h2>

@@ -465,9 +465,9 @@ export default function StickyAppDemo() {
           />
         ))}
 
-        <div className="relative max-w-7xl mx-auto px-6 w-full grid md:grid-cols-2 gap-16 items-center">
+        <div className="relative max-w-7xl mx-auto px-4 md:px-6 w-full grid md:grid-cols-2 gap-8 md:gap-16 items-center">
           {/* Text panel — smooth cross-fade, no remount */}
-          <div className="relative" style={{ minHeight: 260 }}>
+          <div className="relative order-2 md:order-1" style={{ minHeight: 220 }}>
             {APP_STEPS.map((s, i) => (
               <motion.div
                 key={s.id}
@@ -483,8 +483,8 @@ export default function StickyAppDemo() {
                   <span className="w-2 h-2 rounded-full bg-white/60" />
                   {s.tag}
                 </div>
-                <h2 className="text-4xl md:text-5xl font-bold text-slate-900 leading-tight">{s.title}</h2>
-                <p className="mt-6 text-lg text-slate-600 leading-relaxed">{s.description}</p>
+                <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight">{s.title}</h2>
+                <p className="mt-4 md:mt-6 text-base md:text-lg text-slate-600 leading-relaxed">{s.description}</p>
               </motion.div>
             ))}
 
@@ -500,7 +500,7 @@ export default function StickyAppDemo() {
           </div>
 
           {/* Phone — cross-fade screens, no remount */}
-          <div className="flex justify-center">
+          <div className="flex justify-center order-1 md:order-2">
             <div className="relative">
               {/* Glow — morphs color smoothly */}
               <motion.div
@@ -519,8 +519,8 @@ export default function StickyAppDemo() {
 
               {/* Phone frame — stays in DOM, only screen content changes */}
               <div
-                className="relative w-64 bg-slate-900 rounded-[40px] border-4 border-slate-800 shadow-2xl overflow-hidden"
-                style={{ height: 500 }}
+                className="relative w-52 md:w-64 bg-slate-900 rounded-[40px] border-4 border-slate-800 shadow-2xl overflow-hidden"
+                style={{ height: 420 }}
               >
                 {/* Notch */}
                 <div className="h-8 bg-slate-800 flex items-center justify-center relative flex-shrink-0">
@@ -532,7 +532,7 @@ export default function StickyAppDemo() {
                 </div>
 
                 {/* Screen area — cross-fade between screens */}
-                <div className="relative" style={{ height: 460 }}>
+                <div className="relative" style={{ height: 380 }}>
                   {SCREENS.map((ScreenComp, i) => (
                     <motion.div
                       key={i}
@@ -556,7 +556,7 @@ export default function StickyAppDemo() {
               <motion.div
                 animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -right-8 top-1/4 glass rounded-2xl px-3 py-2 shadow-lg whitespace-nowrap"
+                className="hidden md:block absolute -right-8 top-1/4 glass rounded-2xl px-3 py-2 shadow-lg whitespace-nowrap"
               >
                 <div className="text-xs font-medium text-slate-700">{activeStep + 1}/{APP_STEPS.length}</div>
                 <div className="text-[10px] text-slate-500">Scroll to explore</div>

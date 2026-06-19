@@ -105,7 +105,7 @@ export default function Hero() {
         }}
       />
 
-      <div className="relative max-w-7xl mx-auto px-6 py-20 flex flex-col items-center text-center">
+      <div className="relative max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-20 flex flex-col items-center text-center">
         {/* Pill badge */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -123,7 +123,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="text-5xl md:text-7xl font-bold text-slate-900 leading-[1.1] tracking-tight max-w-4xl"
+          className="text-4xl md:text-5xl lg:text-7xl font-bold text-slate-900 leading-[1.1] tracking-tight max-w-4xl"
         >
           The Operating System for
           {/* Reserve exactly 1 line at this font-size so the block never reflowes */}
@@ -195,7 +195,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
           style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-          className="mt-20 relative w-full max-w-5xl mx-auto"
+          className="mt-12 md:mt-20 relative w-full max-w-5xl mx-auto"
         >
           {/* Dashboard behind */}
           <div className="relative mx-auto w-full rounded-2xl screen-shadow bg-white border border-slate-200/60 overflow-hidden">
@@ -226,7 +226,7 @@ export default function Hero() {
           <motion.div
             animate={{ y: [0, -10, 0] }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -bottom-10 -right-4 md:-right-12 w-32 md:w-44 bg-slate-900 rounded-3xl border-4 border-slate-800 shadow-2xl overflow-hidden"
+            className="hidden sm:block absolute -bottom-10 -right-4 md:-right-12 w-32 md:w-44 bg-slate-900 rounded-3xl border-4 border-slate-800 shadow-2xl overflow-hidden"
           >
             <div className="h-4 bg-slate-800 flex items-center justify-center">
               <div className="w-12 h-1.5 rounded-full bg-slate-600" />
@@ -298,26 +298,30 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* Floating badges */}
-          <FloatingBadge style={{ top: -20, left: 20 }} delay={0.8}>
-            <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center text-xs">✓</div>
-              <div>
-                <div className="text-xs font-semibold text-slate-800">Mission Verified</div>
-                <div className="text-[10px] text-slate-500">Chennai District</div>
+          {/* Floating badges — hidden on mobile to avoid overflow */}
+          <div className="hidden md:block">
+            <FloatingBadge style={{ top: -20, left: 20 }} delay={0.8}>
+              <div className="flex items-center gap-2">
+                <div className="w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center text-xs">✓</div>
+                <div>
+                  <div className="text-xs font-semibold text-slate-800">Mission Verified</div>
+                  <div className="text-[10px] text-slate-500">Chennai District</div>
+                </div>
               </div>
-            </div>
-          </FloatingBadge>
+            </FloatingBadge>
+          </div>
 
-          <FloatingBadge style={{ bottom: 30, left: -20 }} delay={1}>
-            <div className="flex items-center gap-2">
-              <ChartBar size={18} weight="duotone" />
-              <div>
-                <div className="text-xs font-semibold text-slate-800">+2,341 Supporters</div>
-                <div className="text-[10px] text-emerald-600">↑ 18% this week</div>
+          <div className="hidden md:block">
+            <FloatingBadge style={{ bottom: 30, left: -20 }} delay={1}>
+              <div className="flex items-center gap-2">
+                <ChartBar size={18} weight="duotone" />
+                <div>
+                  <div className="text-xs font-semibold text-slate-800">+2,341 Supporters</div>
+                  <div className="text-[10px] text-emerald-600">↑ 18% this week</div>
+                </div>
               </div>
-            </div>
-          </FloatingBadge>
+            </FloatingBadge>
+          </div>
         </motion.div>
 
         {/* Scroll indicator */}

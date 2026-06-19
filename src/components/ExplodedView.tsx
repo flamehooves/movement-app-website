@@ -75,7 +75,7 @@ export default function ExplodedView() {
   const parallaxY = useTransform(scrollYProgress, [0, 1], [-30, 30]);
 
   return (
-    <section className="py-32 overflow-hidden relative bg-white" ref={ref}>
+    <section className="py-20 md:py-32 overflow-hidden relative bg-white" ref={ref}>
       {/* Background */}
       <motion.div
         style={{ y: parallaxY }}
@@ -85,7 +85,7 @@ export default function ExplodedView() {
         <div className="absolute bottom-1/4 right-0 w-80 h-80 bg-violet-100/40 rounded-full blur-3xl" />
       </motion.div>
 
-      <div className="relative max-w-7xl mx-auto px-6">
+      <div className="relative max-w-7xl mx-auto px-4 md:px-6">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -97,7 +97,7 @@ export default function ExplodedView() {
             <span className="w-2 h-2 rounded-full bg-violet-500" />
             Architecture
           </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-900">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900">
             An exploded view of your
             <span className="block gradient-text">movement stack</span>
           </h2>
@@ -108,8 +108,8 @@ export default function ExplodedView() {
         </motion.div>
 
         {/* Isometric layer stack */}
-        <div className="flex justify-center mb-24">
-          <div className="relative flex flex-col items-center" style={{ perspective: "1000px" }}>
+        <div className="flex justify-center mb-16 md:mb-24">
+          <div className="relative flex flex-col items-center w-full md:w-auto" style={{ perspective: "1000px" }}>
             {LAYERS.map((layer, i) => (
               <motion.div
                 key={layer.label}
@@ -117,9 +117,9 @@ export default function ExplodedView() {
                 animate={inView ? { opacity: 1, y: 0, rotateX: 0 } : {}}
                 transition={{ duration: 0.6, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
                 whileHover={{ scale: 1.03, z: 20 }}
-                className={`relative flex items-center gap-4 px-6 py-4 rounded-2xl border-2 ${layer.color} shadow-md cursor-default`}
+                className={`relative flex items-center gap-4 px-4 md:px-6 py-4 rounded-2xl border-2 ${layer.color} shadow-md cursor-default`}
                 style={{
-                  width: `${560 - i * 48}px`,
+                  width: `min(100%, ${560 - i * 48}px)`,
                   marginTop: i === 0 ? 0 : -8,
                   zIndex: LAYERS.length - i,
                   boxShadow: `0 ${4 + i * 2}px ${16 + i * 8}px rgba(0,0,0,${0.04 + i * 0.015})`,

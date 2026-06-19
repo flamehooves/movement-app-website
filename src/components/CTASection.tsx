@@ -8,7 +8,7 @@ export default function CTASection() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="contact" className="py-32 bg-slate-900 relative overflow-hidden" ref={ref}>
+    <section id="contact" className="py-20 md:py-32 bg-slate-900 relative overflow-hidden" ref={ref}>
       {/* Animated gradient background */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-950 to-violet-950" />
@@ -27,7 +27,7 @@ export default function CTASection() {
         }}
       />
 
-      <div className="relative max-w-4xl mx-auto px-6 text-center">
+      <div className="relative max-w-4xl mx-auto px-4 md:px-6 text-center">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -39,7 +39,7 @@ export default function CTASection() {
             Now onboarding political parties across India
           </div>
 
-          <h2 className="text-4xl md:text-6xl font-bold text-white leading-tight">
+          <h2 className="text-3xl md:text-4xl lg:text-6xl font-bold text-white leading-tight">
             Ready to run your
             <span className="block gradient-text">movement smarter?</span>
           </h2>
@@ -54,11 +54,11 @@ export default function CTASection() {
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-12 glass-dark rounded-3xl p-8 text-left max-w-lg mx-auto"
+            className="mt-10 md:mt-12 glass-dark rounded-3xl p-5 md:p-8 text-left max-w-lg mx-auto"
           >
             <h3 className="text-lg font-semibold text-white mb-6">Request a Private Demo</h3>
             <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs text-slate-400 mb-1.5">Your Name</label>
                   <input

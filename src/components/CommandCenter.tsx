@@ -187,21 +187,21 @@ export default function CommandCenter() {
   const views = [<DashboardView key="d" />, <PeopleView key="p" />, <AnalyticsView key="a" />, <OperationsView key="o" />];
 
   return (
-    <section id="command-center" className="py-32 bg-slate-900 relative overflow-hidden" ref={ref}>
+    <section id="command-center" className="py-20 md:py-32 bg-slate-900 relative overflow-hidden" ref={ref}>
       {/* Background orbs */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl" />
         <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-violet-600/10 rounded-full blur-3xl" />
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-6">
-        <div className="grid md:grid-cols-2 gap-16 items-center">
+      <div className="relative max-w-7xl mx-auto px-4 md:px-6">
+        <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
           {/* Left: dashboard mockup */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="relative"
+            className="relative hidden md:block"
           >
             {/* Glow */}
             <div className="absolute -inset-4 bg-gradient-to-br from-blue-600/20 to-violet-600/20 rounded-3xl blur-2xl" />
@@ -289,7 +289,7 @@ export default function CommandCenter() {
               Command Center
             </div>
 
-            <h2 className="text-4xl md:text-5xl font-bold text-white leading-tight">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight">
               Total organizational
               <span className="block gradient-text">intelligence</span>
             </h2>

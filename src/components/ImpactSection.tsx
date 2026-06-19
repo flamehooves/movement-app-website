@@ -57,14 +57,14 @@ export default function ImpactSection() {
   const parallaxY = useTransform(scrollYProgress, [0, 1], [-20, 20]);
 
   return (
-    <section id="impact" className="py-32 relative overflow-hidden" style={{ background: "linear-gradient(135deg, #f0f7ff 0%, #faf5ff 50%, #f0fdf4 100%)" }} ref={sectionRef}>
+    <section id="impact" className="py-20 md:py-32 relative overflow-hidden" style={{ background: "linear-gradient(135deg, #f0f7ff 0%, #faf5ff 50%, #f0fdf4 100%)" }} ref={sectionRef}>
       {/* Parallax orbs */}
       <motion.div style={{ y: parallaxY }} className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-blue-200/30 rounded-full blur-3xl" />
         <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-violet-200/30 rounded-full blur-3xl" />
       </motion.div>
 
-      <div className="relative max-w-7xl mx-auto px-6">
+      <div className="relative max-w-7xl mx-auto px-4 md:px-6">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -76,14 +76,14 @@ export default function ImpactSection() {
             <span className="w-2 h-2 rounded-full bg-emerald-500" />
             Real Impact
           </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-900">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900">
             Numbers that tell the
             <span className="block gradient-text">story of a movement</span>
           </h2>
         </motion.div>
 
         {/* Stats grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-24">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-16 md:mb-24">
           {[
             { value: 482341, suffix: "+", label: "Supporters Enrolled", Icon: Users, color: "text-blue-600", bg: "bg-blue-50 border-blue-100" },
             { value: 50000, suffix: "+", label: "Missions Completed", Icon: CheckCircle, color: "text-emerald-600", bg: "bg-emerald-50 border-emerald-100" },
@@ -96,10 +96,10 @@ export default function ImpactSection() {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: i * 0.1 }}
               whileHover={{ y: -6, boxShadow: "0 20px 60px rgba(59,130,246,0.12)" }}
-              className={`rounded-3xl border p-6 ${stat.bg} transition-all cursor-default`}
+              className={`rounded-3xl border p-4 md:p-6 ${stat.bg} transition-all cursor-default`}
             >
               <stat.Icon size={28} weight="duotone" className="mb-3" />
-              <div className={`text-3xl md:text-4xl font-bold ${stat.color}`}>
+              <div className={`text-2xl md:text-3xl lg:text-4xl font-bold ${stat.color}`}>
                 <CountUp to={stat.value} suffix={stat.suffix} />
               </div>
               <div className="text-sm text-slate-600 mt-2 font-medium">{stat.label}</div>
@@ -108,7 +108,7 @@ export default function ImpactSection() {
         </div>
 
         {/* Testimonials */}
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {TESTIMONIALS.map((t, i) => (
             <motion.div
               key={t.name}
